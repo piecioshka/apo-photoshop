@@ -15,7 +15,8 @@
         init: function () {
             this.$view = doc.querySelector('.settings-view');
 
-            doc.querySelector('.app-version').innerText = root.AppInfo.version;
+            // The version always carries the `v` prefix, here and in About.
+            doc.querySelector('.app-version').innerText = 'v' + root.AppInfo.version;
 
             this.renderAbout();
             this.renderUninstall();
@@ -102,7 +103,7 @@
         },
 
         renderAbout: function () {
-            this.$view.querySelector('.settings-version').innerText = root.AppInfo.version;
+            this.$view.querySelector('.settings-version').innerText = 'v' + root.AppInfo.version;
             this.$view.querySelector('.settings-build').innerText =
                 root.AppInfo.build || root.Locale.get('MSG_UNKNOWN');
         },

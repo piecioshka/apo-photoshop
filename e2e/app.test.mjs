@@ -21,7 +21,8 @@ describe("the app, headless", () => {
     const { topbar, settingsVisible } = report.workspace;
     assert.equal(topbar.height, 40);
     assert.equal(topbar.top, 0);
-    assert.equal(topbar.version, manifest.version);
+    assert.equal(topbar.version, `v${manifest.version}`);
+    assert.match(topbar.version, /^v\d+\.\d+\.\d+/);
     assert.equal(topbar.versionVisible, true);
     assert.deepEqual(topbar.headings, ["APO Photoshop"]);
     assert.equal(settingsVisible, false);
@@ -55,7 +56,8 @@ describe("the app, headless", () => {
   });
 
   it("shows the version and the build in About", () => {
-    assert.equal(report.settings.version, manifest.version);
+    assert.equal(report.settings.version, `v${manifest.version}`);
+    assert.match(report.settings.version, /^v\d+\.\d+\.\d+/);
     assert.match(
       report.settings.build,
       /^[0-9a-f]{7,} \(\d{4}-\d{2}-\d{2} \d{2}:\d{2}\)$/,
