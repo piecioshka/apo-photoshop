@@ -10,6 +10,7 @@
             root.document.title = root.Locale.get('NAME');
 
             root.Status.init();
+            root.SettingsView.init();
 
             function setDefaultState() {
                 menu.fileSaveMenuItem.enabled = false;
@@ -156,4 +157,11 @@
 
     // Handle each `keydown` event and check about shortcut.
     root.addEventListener('keydown', root.KeyboardShortcut.handler);
+
+    // A desktop app is not a web page: Tab does not walk through the controls.
+    root.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Tab') {
+            evt.preventDefault();
+        }
+    });
 })(this);

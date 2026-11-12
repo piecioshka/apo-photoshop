@@ -1,0 +1,122 @@
+.settings-view {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    padding: 16px 24px 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f4f4f6;
+    color: #222;
+    font-size: 13px;
+}
+
+.settings-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.settings-section {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #d0d0d6;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.settings-heading {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.settings-text {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.settings-note {
+    margin: 8px 0 0;
+    color: #6b6b74;
+    font-size: 12px;
+}
+
+.settings-locations {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.settings-location {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-top: 1px solid #e6e6ea;
+}
+
+.settings-location-path {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 12px;
+}
+
+.settings-button {
+    flex-shrink: 0;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid #969696;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: none;
+    color: #222;
+    font: inherit;
+}
+
+.settings-button:active {
+    box-shadow: none;
+    background: #ececf0;
+}
+
+.settings-button[disabled] {
+    border-color: #c8c8ce;
+    background: #fff;
+    color: #a0a0a8;
+    cursor: default;
+}
+
+.settings-button-danger {
+    border-color: #c62828;
+    background: transparent;
+    color: #c62828;
+}
+
+.settings-button-danger:active {
+    background: #fdecec;
+}
+
+.settings-about-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 16px;
+    margin: 0;
+}
+
+.settings-about-list dt {
+    color: #6b6b74;
+}
+
+.settings-about-list dd {
+    margin: 0;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 12px;
+    -webkit-user-select: text;
+}

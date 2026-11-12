@@ -1,0 +1,58 @@
+/* The same bar on every view: the workspace with pictures and the settings. */
+.topbar {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 12px;
+    background: #2f2f33;
+    color: #fff;
+    -webkit-user-select: none;
+}
+
+/* The version sits right after the app name, never among the actions. */
+.topbar-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.topbar-logo {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.app-version {
+    color: #a0a0a8;
+    font-size: 12px;
+}
+
+.topbar-link {
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.topbar-link:hover {
+    text-decoration: underline;
+}
+
+.topbar-link-back,
+body.route-settings .topbar-link-settings {
+    display: none;
+}
+
+body.route-settings .topbar-link-back {
+    display: inline;
+}

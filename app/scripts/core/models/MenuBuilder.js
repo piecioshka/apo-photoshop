@@ -47,6 +47,7 @@
         this.turtleOperationsMenuItem = null;
         this.imageColorfulOperationsMenuItem = null;
 
+        this.settingsMenuItem = null;
         this.aboutAuthorsMenuItem = null;
         this.aboutHelpMenuItem = null;
 
@@ -435,7 +436,7 @@
             label: root.Locale.get('OPERATIONS'),
         });
 
-        // Wygładzanie histogramu
+        // Histogram equalization
         // ----------------------
 
         var flatteningHistogramOperationsMenu = new gui.Menu();
@@ -507,8 +508,8 @@
         var histogramOperationsMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM'));
         histogramOperationsMenuItem.submenu = flatteningHistogramOperationsMenu;
 
-        // Jednopunktowe
-        // -------------
+        // One-point
+        // ---------
 
         var onePointOperationsMenu = new gui.Menu();
 
@@ -639,8 +640,8 @@
         var onePointOperationsMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT'));
         onePointOperationsMenuItem.submenu = onePointOperationsMenu;
 
-        // Sąsiedztwa
-        // ----------
+        // Neighbourhood
+        // -------------
 
         var neighbourhoodOperationsMenu = new gui.Menu();
 
@@ -719,7 +720,7 @@
         var neighbourhoodOperationsMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_NEIGHBOURHOOD'));
         neighbourhoodOperationsMenuItem.submenu = neighbourhoodOperationsMenu;
 
-        // Morfologiczne
+        // Morphological
         // -------------
 
         this.morphologicalOperationsMenuItem = this.addMenuItem(
@@ -737,8 +738,8 @@
             },
         );
 
-        // Algorytm Żółwia
-        // ---------------
+        // Turtle algorithm
+        // ----------------
 
         this.turtleOperationsMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_TURTLE'), function () {
             var activeWindow = root.App.windowManager.getActiveWindow();
@@ -752,8 +753,8 @@
             }
         });
 
-        // Pokoloruj obraz
-        // ---------------
+        // Colorize the image
+        // ------------------
 
         this.imageColorfulOperationsMenuItem = this.addMenuItem(
             root.Locale.get('OPERATIONS_IMAGE_COLORFUL'),
@@ -801,6 +802,11 @@
             'A',
         );
         helpMenu.append(this.aboutAuthorsMenuItem);
+
+        this.settingsMenuItem = this.addMenuItem(root.Locale.get('SETTINGS'), function () {
+            root.location.hash = '#settings';
+        });
+        helpMenu.append(this.settingsMenuItem);
 
         this.addSeparator(helpMenu);
 

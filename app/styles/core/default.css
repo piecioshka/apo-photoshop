@@ -1,6 +1,8 @@
 @import "common/global.css";
 @import "common/form.css";
 @import "common/page.css";
+@import "common/topbar.css";
+@import "views/settings.css";
 
 @import "windows/abstract-window.css";
 

@@ -7,7 +7,7 @@
         NAME: 'APO: Photoshop',
 
         MSG_UNKNOWN: '- brak nazwy -',
-        MSG_WAITING: 'Proszę czekać...',
+        MSG_WAITING: 'Proszę czekać…',
         MSG_APPLY: 'Zastosuj',
         MSG_CANCEL: 'Anuluj',
         MSG_COPY: 'Kopia',
@@ -21,7 +21,7 @@
 
         FILE: 'Plik',
         FILES_OPEN: 'Otwórz',
-        FILE_SAVE_AS: 'Zapisz jako...',
+        FILE_SAVE_AS: 'Zapisz jako…',
         FILE_SAVE_AS_CONFIRM: 'Plik został zmodyfikowany. Czy chcesz zapisać zmiany?',
         CLOSE_ACTIVE_WINDOW: 'Zamknij otwarte okno',
         CLOSE_ALL_WINDOW: 'Zamknij wszystkie okna',
@@ -72,5 +72,14 @@
         ABOUT: 'O programie',
         ABOUT_INFO: 'Informacje',
         ABOUT_HELP: 'Pomoc',
+
+        SETTINGS: 'Ustawienia',
+        SETTINGS_SHOW_IN_FINDER: 'Pokaż w Finderze',
+        SETTINGS_SHOW_IN_FOLDER: 'Pokaż w folderze',
+        SETTINGS_UNINSTALL_MESSAGE: 'Odinstalować APO Photoshop?',
+        SETTINGS_UNINSTALL_DETAIL:
+            'Aplikacja, jej dane, ustawienia i pamięć podręczna trafią do Kosza, do jednego folderu z datą. Aplikacja zostanie zamknięta.',
+        SETTINGS_UNINSTALL_CONFIRM: 'Odinstaluj',
+        SETTINGS_UNINSTALL_FAILED: 'Nie udało się odinstalować aplikacji.',
     };
 })(this);

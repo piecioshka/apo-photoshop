@@ -6,7 +6,55 @@
         <link rel="stylesheet" href="styles/core/default.css" />
     </head>
     <body>
+        <header class="topbar">
+            <div class="topbar-brand">
+                <h1 class="topbar-logo">APO Photoshop</h1>
+                <span id="app-version" class="app-version"></span>
+            </div>
+            <nav class="topbar-actions">
+                <a class="topbar-link topbar-link-settings" href="#settings">Ustawienia</a>
+                <a class="topbar-link topbar-link-back" href="#">Wróć do obrazów</a>
+            </nav>
+        </header>
+
         <div id="app"></div>
+
+        <section class="settings-view hide">
+            <h2 class="settings-title">Ustawienia</h2>
+
+            <section class="settings-section settings-data">
+                <h3 class="settings-heading">Dane</h3>
+                <p class="settings-text">
+                    Wszystko zostaje na tym komputerze: obrazy otwierasz i zapisujesz jako zwykłe pliki, a aplikacja
+                    trzyma tylko pliki ustawień i pamięć podręczną silnika NW.js.
+                </p>
+                <ul class="settings-locations"></ul>
+            </section>
+
+            <section class="settings-section settings-uninstall">
+                <h3 class="settings-heading">Odinstaluj</h3>
+                <p class="settings-text">
+                    Przenosi aplikację razem z danymi, ustawieniami i pamięcią podręczną do Kosza, do jednego folderu z
+                    datą, i ją zamyka.
+                </p>
+                <button class="settings-button settings-button-danger settings-uninstall-button" type="button">
+                    Odinstaluj…
+                </button>
+                <p class="settings-note settings-uninstall-note hide">
+                    Działa tylko w aplikacji zainstalowanej na macOS, nie w uruchomionej ze źródeł.
+                </p>
+            </section>
+
+            <section class="settings-section settings-about">
+                <h3 class="settings-heading">O programie</h3>
+                <dl class="settings-about-list">
+                    <dt>Wersja</dt>
+                    <dd class="settings-version"></dd>
+                    <dt>Build</dt>
+                    <dd class="settings-build"></dd>
+                </dl>
+            </section>
+        </section>
 
         <div id="status" class="hidden"></div>
 
@@ -18,7 +66,7 @@
                     <div class="color-palette-chooser">
                         <label
                             >Wybierz paletę: <br />
-                            <select>
+                            <select class="select">
                                 <option value="colorwheel1.png" selected="selected">Paleta 1</option>
                                 <option value="colorwheel2.png">Paleta 2</option>
                                 <option value="colorwheel3.png">Paleta 3</option>
@@ -110,17 +158,17 @@
                 <dl>
                     <dt>Wybierz <strong>pierwszy</strong> obraz:</dt>
                     <dd>
-                        <select class="arithmetical-logical-tool-first"></select>
+                        <select class="select arithmetical-logical-tool-first"></select>
                     </dd>
 
                     <dt>Wybierz <strong>drugi</strong> obraz:</dt>
                     <dd>
-                        <select class="arithmetical-logical-tool-second"></select>
+                        <select class="select arithmetical-logical-tool-second"></select>
                     </dd>
 
                     <dt>Wybierz operację:</dt>
                     <dd>
-                        <select class="arithmetical-logical-tool-operations" disabled="disabled">
+                        <select class="select arithmetical-logical-tool-operations" disabled="disabled">
                             <option>---</option>
                             <optgroup label="Arytmetyczne">
                                 <option value="add">Dodawanie (ADD)</option>
@@ -220,7 +268,7 @@
             <script type="text/html" id="template-sharpen-tool">
                 <div class="sharpen-tool-options">
                     <label>Filtracja:</label>
-                    <select>
+                    <select class="select">
                         <option value="">--wybierz--</option>
                         <option value="med">Medianowa</option>
                         <option value="min">Minimalna</option>
@@ -233,7 +281,7 @@
                 <div class="smoothing-tool-options">
                     <label>
                         Wybierz:
-                        <select>
+                        <select class="select">
                             <option value="-">Maska własna</option>
 
                             <optgroup label="Filtracja dolnoprzepustowa (wygładzanie)">
@@ -343,6 +391,7 @@
             <script src="scripts/vendor/promise/promise.js"></script>
 
             <!-- core/common //-->
+            <script src="scripts/core/common/AppInfo.js"></script>
             <script src="scripts/core/common/AssetsLoader.js"></script>
             <script src="scripts/core/common/KeyboardShortcut.js"></script>
             <script src="scripts/core/common/Status.js"></script>
@@ -394,6 +443,9 @@
             <script src="scripts/core/windows/tools/SmoothingTool.js"></script>
             <script src="scripts/core/windows/tools/StretchTool.js"></script>
             <script src="scripts/core/windows/tools/ThresholdTool.js"></script>
+
+            <!-- core/views //-->
+            <script src="scripts/core/views/SettingsView.js"></script>
 
             <!-- core //-->
             <script src="scripts/core/app.js"></script>
