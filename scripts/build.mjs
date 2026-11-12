@@ -1,8 +1,9 @@
-// Buduje paczki aplikacji na macOS (Apple silicon i Intel), Windows i Linux
-// przez nw-builder, a potem pakuje każdą do archiwum w `dist/`.
+// Builds the app for macOS (Apple silicon and Intel), Windows and Linux with
+// nw-builder, then packs each build into an archive in `dist/`.
 //
-// Użycie: `npm run build` (wszystkie platformy) albo
-// `npm run build -- osx-arm64` (wybrane cele, rozdzielone spacją).
+// Usage: `npm run build` (every platform) or `npm run build -- osx-arm64`
+// (chosen targets, separated with spaces). With `--no-archive` the builds
+// stay unpacked in `tmp/build/<target>/`, which is all an install needs.
 
 import { execFileSync } from "node:child_process";
 import {
@@ -35,7 +36,9 @@ const buildDir = path.join(root, "tmp", "build");
 const distDir = path.join(root, "dist");
 const cacheDir = path.join(root, "cache");
 
-const requested = process.argv.slice(2);
+const flags = process.argv.slice(2).filter((arg) => arg.startsWith("--"));
+const requested = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const withArchive = !flags.includes("--no-archive");
 const targets =
   requested.length > 0
     ? TARGETS.filter((target) => requested.includes(target.id))
@@ -43,14 +46,27 @@ const targets =
 
 if (targets.length === 0) {
   console.error(
-    `Nieznany cel. Dostępne: ${TARGETS.map((t) => t.id).join(", ")}`,
+    `Unknown target. Available: ${TARGETS.map((t) => t.id).join(", ")}`,
   );
   process.exit(1);
 }
 
-// Do paczki trafia tylko kod aplikacji i manifest NW.js (bez zależności
-// deweloperskich i skryptów), żeby nie wozić `pictures/`, testów ani
-// `node_modules/`.
+// The commit and its date, so the packaged app can show its build in the
+// settings (it has no git to ask).
+function buildInfo() {
+  const [commit, date] = execFileSync(
+    "git",
+    ["log", "-1", "--format=%h%n%cI"],
+    { cwd: root, encoding: "utf8" },
+  )
+    .trim()
+    .split("\n");
+  return { commit, date };
+}
+
+// Only the app code and the NW.js manifest go into the package (without
+// development dependencies and scripts), so it carries no `pictures/`, tests
+// or `node_modules/`.
 function stage() {
   rmSync(stageDir, { recursive: true, force: true });
   mkdirSync(stageDir, { recursive: true });
@@ -62,6 +78,12 @@ function stage() {
     path.join(stageDir, "package.json"),
     `${JSON.stringify(runtimeManifest, null, 4)}\n`,
   );
+  const info = buildInfo();
+  writeFileSync(
+    path.join(stageDir, "build-info.json"),
+    `${JSON.stringify(info, null, 2)}\n`,
+  );
+  console.log(`Build info: ${info.commit} (${info.date})`);
 }
 
 function appOptions(target) {
@@ -104,9 +126,9 @@ function appOptions(target) {
   };
 }
 
-// Paczka NW.js po podmianie plików ma zepsuty podpis, a macOS na Apple
-// silicon pokazuje wtedy „aplikacja jest uszkodzona”. Podpis ad hoc
-// zostawia tylko zwykłe ostrzeżenie o niezweryfikowanym deweloperze.
+// An NW.js bundle with replaced files has a broken signature, and macOS on
+// Apple silicon then says the app is damaged. An ad hoc signature leaves
+// only the usual warning about an unverified developer.
 function signMacApp(appPath) {
   execFileSync("codesign", ["--force", "--deep", "--sign", "-", appPath], {
     stdio: "inherit",
@@ -124,7 +146,6 @@ function archive(target, outDir) {
   const base = `${ARTIFACT_NAME}-${manifest.version}-${target.label}`;
   if (target.platform === "osx") {
     const appPath = path.join(outDir, `${APP_NAME}.app`);
-    signMacApp(appPath);
     const zipPath = path.join(distDir, `${base}.zip`);
     execFileSync("ditto", [
       "-c",
@@ -144,8 +165,8 @@ function archive(target, outDir) {
     execFileSync("zip", ["-qry", zipPath, base], { cwd: buildDir });
     return zipPath;
   }
-  // nw-builder zapisuje w pliku .desktop bezwzględne ścieżki z maszyny,
-  // na której powstał build, więc u użytkownika i tak by nie zadziałał.
+  // nw-builder writes absolute paths of the build machine into the .desktop
+  // file, so it would not work for the user anyway.
   rmSync(path.join(folder, `${APP_NAME}.desktop`), { force: true });
   const tarPath = path.join(distDir, `${base}.tar.gz`);
   execFileSync("tar", ["-czf", tarPath, base], { cwd: buildDir });
@@ -171,5 +192,9 @@ for (const target of targets) {
     logLevel: "warn",
     app: appOptions(target),
   });
-  console.log(`${target.id}: ${path.relative(root, archive(target, outDir))}`);
+  if (target.platform === "osx") {
+    signMacApp(path.join(outDir, `${APP_NAME}.app`));
+  }
+  const result = withArchive ? archive(target, outDir) : outDir;
+  console.log(`${target.id}: ${path.relative(root, result)}`);
 }

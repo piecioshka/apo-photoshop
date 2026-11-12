@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:node": "node --test \"test/node/*.test.mjs\"",
-    "e2e": "node --test \"e2e/*.test.mjs\""
+    "e2e": "node --test \"e2e/*.test.mjs\"",
+    "install:app": "bash scripts/install-app.sh"
   },
   "window": {
     "title": "APO Photoshop",
