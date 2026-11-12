@@ -42,7 +42,7 @@ Pobierz plik dla swojego systemu z [ostatniego wydania](https://github.com/pieci
 
 Na Windowsie i Linuksie rozpakuj archiwum i uruchom `APO Photoshop.exe` albo `APO Photoshop`.
 
-### Pierwsze uruchomienie na macOS
+### Otwieranie na macOS
 
 Aplikacja nie jest notaryzowana przez Apple, więc macOS blokuje pierwsze uruchomienie:
 
