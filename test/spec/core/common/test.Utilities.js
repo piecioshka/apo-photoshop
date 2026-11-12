@@ -2,11 +2,11 @@ describe('Utilities', function () {
     'use strict';
 
     it('isDarwin', function () {
-        window.process = { platform: 'darwin'};
+        window.process = { platform: 'darwin' };
         expect(Utilities.isDarwin()).toBeTruthy();
-        window.process = { platform: 'win'};
+        window.process = { platform: 'win' };
         expect(Utilities.isDarwin()).toBeFalsy();
-        window.process = { platform: 'linux'};
+        window.process = { platform: 'linux' };
         expect(Utilities.isDarwin()).toBeFalsy();
     });
 

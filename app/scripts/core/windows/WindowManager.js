@@ -38,11 +38,15 @@
     };
 
     WindowManager.prototype.closeAllWindows = function () {
-        _.each(this._windows, function (win) {
-            if (win instanceof root.AbstractWindow) {
-                this.emit(root.AbstractWindow.EVENTS.CLOSE_WINDOW, { win: win });
-            }
-        }, this);
+        _.each(
+            this._windows,
+            function (win) {
+                if (win instanceof root.AbstractWindow) {
+                    this.emit(root.AbstractWindow.EVENTS.CLOSE_WINDOW, { win: win });
+                }
+            },
+            this,
+        );
     };
 
     WindowManager.prototype.inactivateWindowsWithout = function (windowToActive) {
@@ -87,11 +91,15 @@
     };
 
     WindowManager.prototype.getWindowsWithThatContextWindow = function (contextWindow) {
-        _.each(this._windows, function (win) {
-            if (win instanceof root.AbstractWindow && win.contextWindow === contextWindow) {
-                this.emit(root.AbstractWindow.EVENTS.CLOSE_WINDOW, { win: win });
-            }
-        }, this);
+        _.each(
+            this._windows,
+            function (win) {
+                if (win instanceof root.AbstractWindow && win.contextWindow === contextWindow) {
+                    this.emit(root.AbstractWindow.EVENTS.CLOSE_WINDOW, { win: win });
+                }
+            },
+            this,
+        );
     };
 
     // Extend `WindowManager` module with events.
@@ -99,5 +107,4 @@
 
     // Exports `WindowManager`.
     return (root.WindowManager = WindowManager);
-
-}(this));
+})(this);

@@ -4,7 +4,6 @@
     'use strict';
 
     var Utilities = {
-
         isDarwin: function () {
             return process.platform === 'darwin';
         },
@@ -40,10 +39,10 @@
 
         intToByte: function (i) {
             // When value is more than 255, should be equal 255.
-            i = (i > 255) ? 255 : i;
+            i = i > 255 ? 255 : i;
 
             // When value is less than 0, should be equal 0.
-            i = (i < 0) ? 0 : i;
+            i = i < 0 ? 0 : i;
 
             // If is that numbers return them. Otherwise return modify value.
             return i;
@@ -72,9 +71,13 @@
         },
 
         sum: function (array) {
-            return _.reduce(array, function (memo, i) {
-                return memo + i;
-            }, 0);
+            return _.reduce(
+                array,
+                function (memo, i) {
+                    return memo + i;
+                },
+                0,
+            );
         },
 
         hex2rgb: function (hex) {
@@ -84,11 +87,9 @@
             var b = bigint & 255;
 
             return [r, g, b];
-        }
-
+        },
     };
 
     // Export `Utilities`.
     return (root.Utilities = Utilities);
-
-}(this));
+})(this);

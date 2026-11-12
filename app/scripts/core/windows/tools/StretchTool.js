@@ -7,7 +7,7 @@
     var StretchTool = function StretchTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -34,7 +34,7 @@
             this.buildUI();
 
             // Update title of window.
-            this.updateTitle(root.Locale.get('OPERATIONS_ONE_POINT_STRETCHING') + ' - ' +  this.settings.picture.name);
+            this.updateTitle(root.Locale.get('OPERATIONS_ONE_POINT_STRETCHING') + ' - ' + this.settings.picture.name);
 
             // Append window list.
             root.App.windowManager.addWindow(this);
@@ -73,8 +73,8 @@
                     root.OperationsOnePoint.onePointStretching(self.contextWindow, {
                         value: {
                             min: min,
-                            max: max
-                        }
+                            max: max,
+                        },
                     });
                 });
             }
@@ -110,5 +110,4 @@
 
     // Exports `StretchTool`.
     return (root.StretchTool = StretchTool);
-
-}(this));
+})(this);

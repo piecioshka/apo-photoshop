@@ -7,7 +7,7 @@
     var MorphologicalTool = function MorphologicalTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -82,7 +82,7 @@
                     }
 
                     root.OperationsMorphological[type](self.contextWindow, {
-                        figure: figure
+                        figure: figure,
                     });
                 });
             }
@@ -102,5 +102,4 @@
 
     // Exports `MorphologicalTool`.
     return (root.MorphologicalTool = MorphologicalTool);
-
-}(this));
+})(this);

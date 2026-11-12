@@ -21,9 +21,15 @@
 
                 if (shortButton) {
                     switch (evt.keyCode) {
-                        case 48: $input.value = $input.defaultValue; break;
-                        case 189: $input.value--; break;
-                        case 187: $input.value++; break;
+                        case 48:
+                            $input.value = $input.defaultValue;
+                            break;
+                        case 189:
+                            $input.value--;
+                            break;
+                        case 187:
+                            $input.value++;
+                            break;
                     }
                 }
 
@@ -31,10 +37,9 @@
                     InputRangeHelper._triggerEvent($input, 'change');
                 }
             });
-        }
+        },
     };
 
     // Exports `InputRangeHelper`
     return (root.InputRangeHelper = InputRangeHelper);
-
-}(this));
+})(this);

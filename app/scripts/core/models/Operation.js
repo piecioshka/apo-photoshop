@@ -15,5 +15,4 @@
 
     // Exports `Operation`.
     return (root.Operation = Operation);
-
-}(this));
+})(this);

@@ -63,7 +63,7 @@
         if (root.Utilities.isDarwin()) {
             this.windowMenu.createMacBuiltin(root.Locale.get('NAME'), {
                 hideEdit: true,
-                hideWindow: true
+                hideWindow: true,
             });
         }
     };
@@ -90,7 +90,7 @@
             type: 'normal',
             label: label,
             key: key,
-            modifiers: modifiers
+            modifiers: modifiers,
         });
 
         if (_.isFunction(callback)) {
@@ -102,7 +102,7 @@
 
     MenuBuilder.prototype.addSeparator = function (menu) {
         var separator = new gui.MenuItem({
-            type: 'separator'
+            type: 'separator',
         });
 
         menu.append(separator);
@@ -141,7 +141,7 @@
         function buildCanvasFromImage(picture) {
             var canvas = new root.Canvas({
                 width: picture.width,
-                height: picture.height
+                height: picture.height,
             });
             canvas.$canvas.classList.add('canvas-picture');
             canvas.loadGrayScaleImage(picture.img, picture.width, picture.height);
@@ -182,11 +182,11 @@
                 loadImages(params, function () {
                     if (params.length === 1) {
                         new root.PictureWindow({
-                            picture: params[0]
+                            picture: params[0],
                         });
                     } else {
                         new root.MultiplePicturesWindow({
-                            pictures: params
+                            pictures: params,
                         });
                     }
                 });
@@ -225,12 +225,22 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.closeActiveWindowMenuItem = this.addMenuItem(root.Locale.get('CLOSE_ACTIVE_WINDOW'), closeActiveWindowHandler, 'Ctrl', 'W');
+        this.closeActiveWindowMenuItem = this.addMenuItem(
+            root.Locale.get('CLOSE_ACTIVE_WINDOW'),
+            closeActiveWindowHandler,
+            'Ctrl',
+            'W',
+        );
         fileMenu.append(this.closeActiveWindowMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.closeAllWindowsMenuItem = this.addMenuItem(root.Locale.get('CLOSE_ALL_WINDOW'), closeAllWindowsHandler, 'Ctrl-Shift', 'W');
+        this.closeAllWindowsMenuItem = this.addMenuItem(
+            root.Locale.get('CLOSE_ALL_WINDOW'),
+            closeAllWindowsHandler,
+            'Ctrl-Shift',
+            'W',
+        );
         fileMenu.append(this.closeAllWindowsMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
@@ -240,10 +250,12 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.windowMenu.append(new gui.MenuItem({
-            label: root.Locale.get('FILE'),
-            submenu: fileMenu
-        }));
+        this.windowMenu.append(
+            new gui.MenuItem({
+                label: root.Locale.get('FILE'),
+                submenu: fileMenu,
+            }),
+        );
     };
 
     MenuBuilder.prototype.setupEditMenu = function () {
@@ -251,21 +263,28 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.editRestoreMenuItem = this.addMenuItem(root.Locale.get('EDIT_RESTORE'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.editRestoreMenuItem = this.addMenuItem(
+            root.Locale.get('EDIT_RESTORE'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                activeWindow.setPrimaryState();
-            }
-        }, 'Ctrl', 'Z');
+                if (activeWindow instanceof root.PictureWindow) {
+                    activeWindow.setPrimaryState();
+                }
+            },
+            'Ctrl',
+            'Z',
+        );
         fileMenu.append(this.editRestoreMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.windowMenu.append(new gui.MenuItem({
-            label: root.Locale.get('EDIT'),
-            submenu: fileMenu
-        }));
+        this.windowMenu.append(
+            new gui.MenuItem({
+                label: root.Locale.get('EDIT'),
+                submenu: fileMenu,
+            }),
+        );
     };
 
     MenuBuilder.prototype.setupToolsMenu = function () {
@@ -273,21 +292,26 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.toolsDuplicateMenuItem = this.addMenuItem(root.Locale.get('TOOLS_DUPLICATE'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.toolsDuplicateMenuItem = this.addMenuItem(
+            root.Locale.get('TOOLS_DUPLICATE'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                var original = activeWindow.getPicture();
-                var copy = _.clone(original);
+                if (activeWindow instanceof root.PictureWindow) {
+                    var original = activeWindow.getPicture();
+                    var copy = _.clone(original);
 
-                copy.canvas = original.canvas.copy();
-                copy.name += ' - ' + root.Locale.get('MSG_COPY');
+                    copy.canvas = original.canvas.copy();
+                    copy.name += ' - ' + root.Locale.get('MSG_COPY');
 
-                new root.PictureWindow({
-                    picture: copy
-                });
-            }
-        }, 'Ctrl-Shift', 'D');
+                    new root.PictureWindow({
+                        picture: copy,
+                    });
+                }
+            },
+            'Ctrl-Shift',
+            'D',
+        );
         toolsMenu.append(this.toolsDuplicateMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
@@ -296,44 +320,60 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.toolsLutMenuItem = this.addMenuItem(root.Locale.get('TOOLS_LUT'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.toolsLutMenuItem = this.addMenuItem(
+            root.Locale.get('TOOLS_LUT'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                // Save current version.
-                var current = activeWindow.getPicture().canvas;
+                if (activeWindow instanceof root.PictureWindow) {
+                    // Save current version.
+                    var current = activeWindow.getPicture().canvas;
 
-                // Restore to original version.
-                var original = new root.Canvas(current.settings);
-                original.ctx.drawImage(current.toImage(), 0, 0, activeWindow.getPicture().width, activeWindow.getPicture().height);
+                    // Restore to original version.
+                    var original = new root.Canvas(current.settings);
+                    original.ctx.drawImage(
+                        current.toImage(),
+                        0,
+                        0,
+                        activeWindow.getPicture().width,
+                        activeWindow.getPicture().height,
+                    );
 
-                new root.LookUpTableWindow(activeWindow, {
-                    picture: activeWindow.getPicture(),
-                    canvas: {
-                        current: current,
-                        original: original
-                    }
-                });
-            }
-        }, 'Ctrl-Shift', 'T');
+                    new root.LookUpTableWindow(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                        canvas: {
+                            current: current,
+                            original: original,
+                        },
+                    });
+                }
+            },
+            'Ctrl-Shift',
+            'T',
+        );
         toolsMenu.append(this.toolsLutMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.toolsUOPMenuItem = this.addMenuItem(root.Locale.get('TOOLS_UOP'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.toolsUOPMenuItem = this.addMenuItem(
+            root.Locale.get('TOOLS_UOP'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                var original = activeWindow.getPicture();
-                var copy = _.clone(original);
+                if (activeWindow instanceof root.PictureWindow) {
+                    var original = activeWindow.getPicture();
+                    var copy = _.clone(original);
 
-                copy.canvas = original.canvas.copy();
+                    copy.canvas = original.canvas.copy();
 
-                new root.UOPWindow(activeWindow, {
-                    picture: copy
-                });
-            }
-        }, 'Ctrl-Shift', 'U');
+                    new root.UOPWindow(activeWindow, {
+                        picture: copy,
+                    });
+                }
+            },
+            'Ctrl-Shift',
+            'U',
+        );
         toolsMenu.append(this.toolsUOPMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
@@ -342,45 +382,57 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.toolsObjectsRecognitionMenuItem = this.addMenuItem(root.Locale.get('TOOLS_OBJECTS_RECOGNITION'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.toolsObjectsRecognitionMenuItem = this.addMenuItem(
+            root.Locale.get('TOOLS_OBJECTS_RECOGNITION'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.MultiplePicturesWindow) {
-                new root.ObjectsRecognitionWindow(activeWindow, {
-                    picture: activeWindow.getSelectedPicture()
-                });
-            } else if (activeWindow instanceof root.PictureWindow) {
-                new root.ObjectsRecognitionWindow(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        }, 'Ctrl', 'L');
+                if (activeWindow instanceof root.MultiplePicturesWindow) {
+                    new root.ObjectsRecognitionWindow(activeWindow, {
+                        picture: activeWindow.getSelectedPicture(),
+                    });
+                } else if (activeWindow instanceof root.PictureWindow) {
+                    new root.ObjectsRecognitionWindow(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+            'Ctrl',
+            'L',
+        );
         toolsMenu.append(this.toolsObjectsRecognitionMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.toolsStopMotionSequenceMenuItem = this.addMenuItem(root.Locale.get('TOOLS_STOP_MOTION_SEQUENCE'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.toolsStopMotionSequenceMenuItem = this.addMenuItem(
+            root.Locale.get('TOOLS_STOP_MOTION_SEQUENCE'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.MultiplePicturesWindow) {
-                new root.StopMotionSequenceWindow(activeWindow, {
-                    pictures: activeWindow.getPictures()
-                });
-            }
-        }, 'Ctrl', 'K');
+                if (activeWindow instanceof root.MultiplePicturesWindow) {
+                    new root.StopMotionSequenceWindow(activeWindow, {
+                        pictures: activeWindow.getPictures(),
+                    });
+                }
+            },
+            'Ctrl',
+            'K',
+        );
         toolsMenu.append(this.toolsStopMotionSequenceMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.windowMenu.append(new gui.MenuItem({
-            label: root.Locale.get('TOOLS'),
-            submenu: toolsMenu
-        }));
+        this.windowMenu.append(
+            new gui.MenuItem({
+                label: root.Locale.get('TOOLS'),
+                submenu: toolsMenu,
+            }),
+        );
     };
 
     MenuBuilder.prototype.setupOperationsMenu = function () {
         var operationItem = new gui.MenuItem({
-            label: root.Locale.get('OPERATIONS')
+            label: root.Locale.get('OPERATIONS'),
         });
 
         // Wygładzanie histogramu
@@ -388,54 +440,66 @@
 
         var flatteningHistogramOperationsMenu = new gui.Menu();
 
-        this.operationsFlatteningHistogramMediumMethodMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_MEDIUM_METHOD'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsFlatteningHistogramMediumMethodMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_MEDIUM_METHOD'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsFlatteningHistogram.flatteningHistogramMedium(activeWindow);
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsFlatteningHistogram.flatteningHistogramMedium(activeWindow);
+                    });
+                }
+            },
+        );
         flatteningHistogramOperationsMenu.append(this.operationsFlatteningHistogramMediumMethodMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsFlatteningHistogramRandomMethodMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_RANDOM_METHOD'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsFlatteningHistogramRandomMethodMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_RANDOM_METHOD'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsFlatteningHistogram.flatteningHistogramRandom(activeWindow);
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsFlatteningHistogram.flatteningHistogramRandom(activeWindow);
+                    });
+                }
+            },
+        );
         flatteningHistogramOperationsMenu.append(this.operationsFlatteningHistogramRandomMethodMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsFlatteningHistogramNeighboudhoodMethodMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_NEIGHBOURHOOD_METHOD'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsFlatteningHistogramNeighboudhoodMethodMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_NEIGHBOURHOOD_METHOD'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsFlatteningHistogram.flatteningHistogramNeighbourhood(activeWindow);
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsFlatteningHistogram.flatteningHistogramNeighbourhood(activeWindow);
+                    });
+                }
+            },
+        );
         flatteningHistogramOperationsMenu.append(this.operationsFlatteningHistogramNeighboudhoodMethodMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsFlatteningHistogramCustomMethodMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_CUSTOM_METHOD'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsFlatteningHistogramCustomMethodMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_FLATTENING_HISTOGRAM_CUSTOM_METHOD'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsFlatteningHistogram.flatteningHistogramCustom(activeWindow);
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsFlatteningHistogram.flatteningHistogramCustom(activeWindow);
+                    });
+                }
+            },
+        );
         flatteningHistogramOperationsMenu.append(this.operationsFlatteningHistogramCustomMethodMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
@@ -448,100 +512,126 @@
 
         var onePointOperationsMenu = new gui.Menu();
 
-        this.operationsOnePointNegativeMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_NEGATIVE'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointNegativeMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_NEGATIVE'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsOnePoint.onePointNegative(activeWindow);
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsOnePoint.onePointNegative(activeWindow);
+                    });
+                }
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointNegativeMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointThresholdMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_THRESHOLD'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointThresholdMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_THRESHOLD'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.ThresholdTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.ThresholdTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointThresholdMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointPosterizeMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_POSTERIZE'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointPosterizeMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_POSTERIZE'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.PosterizeTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        }, 'Ctrl-Shift', 'R');
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.PosterizeTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+            'Ctrl-Shift',
+            'R',
+        );
         onePointOperationsMenu.append(this.operationsOnePointPosterizeMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointStretchingMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_STRETCHING'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointStretchingMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_STRETCHING'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.StretchTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.StretchTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointStretchingMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointBrightnessRegulationMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_BRIGHTNESS_REGULATION'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointBrightnessRegulationMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_BRIGHTNESS_REGULATION'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.BrightnessRegulationTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.BrightnessRegulationTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointBrightnessRegulationMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointContrastRegulationMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_CONTRAST_REGULATION'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointContrastRegulationMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_CONTRAST_REGULATION'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.ContrastRegulationTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.ContrastRegulationTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointContrastRegulationMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointGammaRegulationMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_GAMMA_REGULATION'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsOnePointGammaRegulationMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_GAMMA_REGULATION'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.GammaRegulationTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.GammaRegulationTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointGammaRegulationMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsOnePointArithmeticalLogicalMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_ONE_POINT_ARITHMETICAL_LOGICAL'), function () {
-            return new root.ArithmeticalLogicalTool();
-        });
+        this.operationsOnePointArithmeticalLogicalMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_ONE_POINT_ARITHMETICAL_LOGICAL'),
+            function () {
+                return new root.ArithmeticalLogicalTool();
+            },
+        );
         onePointOperationsMenu.append(this.operationsOnePointArithmeticalLogicalMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
@@ -556,60 +646,72 @@
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsNeighbourhoodSmoothingMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SMOOTHING'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsNeighbourhoodSmoothingMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SMOOTHING'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.SmoothingTool(activeWindow, {
-                    picture: activeWindow.getPicture()
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.SmoothingTool(activeWindow, {
+                        picture: activeWindow.getPicture(),
+                    });
+                }
+            },
+        );
         neighbourhoodOperationsMenu.append(this.operationsNeighbourhoodSmoothingMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsNeighbourhoodSharpenMediumMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SHARPEN_MEDIUM'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsNeighbourhoodSharpenMediumMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SHARPEN_MEDIUM'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsNeighbourhood.sharpen(activeWindow, {
-                        type: 'med'
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsNeighbourhood.sharpen(activeWindow, {
+                            type: 'med',
+                        });
                     });
-                });
-            }
-        });
+                }
+            },
+        );
         neighbourhoodOperationsMenu.append(this.operationsNeighbourhoodSharpenMediumMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsNeighbourhoodSharpenMinimalMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SHARPEN_MINIMAL'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsNeighbourhoodSharpenMinimalMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SHARPEN_MINIMAL'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsNeighbourhood.sharpen(activeWindow, {
-                        type: 'min'
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsNeighbourhood.sharpen(activeWindow, {
+                            type: 'min',
+                        });
                     });
-                });
-            }
-        });
+                }
+            },
+        );
         neighbourhoodOperationsMenu.append(this.operationsNeighbourhoodSharpenMinimalMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
 
-        this.operationsNeighbourhoodSharpenMaximalMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SHARPEN_MAXIMAL'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.operationsNeighbourhoodSharpenMaximalMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SHARPEN_MAXIMAL'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.OperationsNeighbourhood.sharpen(activeWindow, {
-                        type: 'max'
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.OperationsNeighbourhood.sharpen(activeWindow, {
+                            type: 'max',
+                        });
                     });
-                });
-            }
-        });
+                }
+            },
+        );
         neighbourhoodOperationsMenu.append(this.operationsNeighbourhoodSharpenMaximalMenuItem);
 
         // -------------------------------------------------------------------------------------------------------------
@@ -620,17 +722,20 @@
         // Morfologiczne
         // -------------
 
-        this.morphologicalOperationsMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_MORPHOLOGICAL'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.morphologicalOperationsMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_MORPHOLOGICAL'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    new root.MorphologicalTool(activeWindow, {
-                        picture: activeWindow.getPicture()
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        new root.MorphologicalTool(activeWindow, {
+                            picture: activeWindow.getPicture(),
+                        });
                     });
-                });
-            }
-        });
+                }
+            },
+        );
 
         // Algorytm Żółwia
         // ---------------
@@ -641,7 +746,7 @@
             if (activeWindow instanceof root.PictureWindow) {
                 new root.Operation(function () {
                     new root.ChooseColorTurtleAlgorithmTool(activeWindow, {
-                        picture: activeWindow.getPicture()
+                        picture: activeWindow.getPicture(),
                     });
                 });
             }
@@ -650,15 +755,18 @@
         // Pokoloruj obraz
         // ---------------
 
-        this.imageColorfulOperationsMenuItem = this.addMenuItem(root.Locale.get('OPERATIONS_IMAGE_COLORFUL'), function () {
-            var activeWindow = root.App.windowManager.getActiveWindow();
+        this.imageColorfulOperationsMenuItem = this.addMenuItem(
+            root.Locale.get('OPERATIONS_IMAGE_COLORFUL'),
+            function () {
+                var activeWindow = root.App.windowManager.getActiveWindow();
 
-            if (activeWindow instanceof root.PictureWindow) {
-                new root.Operation(function () {
-                    root.Colorize(activeWindow);
-                });
-            }
-        });
+                if (activeWindow instanceof root.PictureWindow) {
+                    new root.Operation(function () {
+                        root.Colorize(activeWindow);
+                    });
+                }
+            },
+        );
 
         // ----
 
@@ -681,27 +789,39 @@
         var lines = [
             'Autorzy: Piotr Kowalski, Krzysztof Snopkiewicz',
             'Program stworzony na potrzeby zaliczenia APO.',
-            'Prowadzący: dr inż. Marek Doros'
+            'Prowadzący: dr inż. Marek Doros',
         ];
 
-        this.aboutAuthorsMenuItem = this.addMenuItem(root.Locale.get('ABOUT_INFO'), function () {
-            root.alert(lines.join('\n'));
-        }, 'Ctrl-Shift', 'A');
+        this.aboutAuthorsMenuItem = this.addMenuItem(
+            root.Locale.get('ABOUT_INFO'),
+            function () {
+                root.alert(lines.join('\n'));
+            },
+            'Ctrl-Shift',
+            'A',
+        );
         helpMenu.append(this.aboutAuthorsMenuItem);
 
         this.addSeparator(helpMenu);
 
-        this.aboutHelpMenuItem = this.addMenuItem(root.Locale.get('ABOUT_HELP'), function () {
-            var appRoot = (root.nw && root.nw.__dirname) || process.cwd();
-            var pdf = path.join(appRoot, 'app', 'docs', 'help.pdf');
-            gui.Shell.openItem(pdf);
-        }, 'Ctrl-Shift', 'P');
+        this.aboutHelpMenuItem = this.addMenuItem(
+            root.Locale.get('ABOUT_HELP'),
+            function () {
+                var appRoot = (root.nw && root.nw.__dirname) || process.cwd();
+                var pdf = path.join(appRoot, 'app', 'docs', 'help.pdf');
+                gui.Shell.openItem(pdf);
+            },
+            'Ctrl-Shift',
+            'P',
+        );
         helpMenu.append(this.aboutHelpMenuItem);
 
-        this.windowMenu.append(new gui.MenuItem({
-            label: root.Locale.get('ABOUT'),
-            submenu: helpMenu
-        }));
+        this.windowMenu.append(
+            new gui.MenuItem({
+                label: root.Locale.get('ABOUT'),
+                submenu: helpMenu,
+            }),
+        );
     };
 
     // Extend `MenuBuilder` module with events.
@@ -709,5 +829,4 @@
 
     // Export `MenuBuilder`.
     return (root.MenuBuilder = MenuBuilder);
-
-}(this));
+})(this);

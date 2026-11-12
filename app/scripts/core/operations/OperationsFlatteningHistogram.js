@@ -2,9 +2,11 @@
     'use strict';
 
     var OperationsFlatteningHistogram = {
-
         _flatteningHistogram: function (contextWindow, method) {
-            _.assert(_.isNumber(method), 'OperationsFlatteningHistogram#_flatteningHistogram: `method` is not a number');
+            _.assert(
+                _.isNumber(method),
+                'OperationsFlatteningHistogram#_flatteningHistogram: `method` is not a number',
+            );
 
             var z, r;
             var can = contextWindow.settings.picture.canvas;
@@ -43,7 +45,7 @@
                 switch (method) {
                     case OperationsFlatteningHistogram.FLATTENING.MEDIUM:
                         // Reguła średnich
-                        news[z] = ((left[z] + right[z]) / 2);
+                        news[z] = (left[z] + right[z]) / 2;
                         break;
 
                     case OperationsFlatteningHistogram.FLATTENING.RANDOM:
@@ -58,7 +60,7 @@
 
                     case OperationsFlatteningHistogram.FLATTENING.CUSTOM:
                         // Reguła dowolna
-                        news[z] = (left[z] > right[z]) ? left[z] : right[z];
+                        news[z] = left[z] > right[z] ? left[z] : right[z];
                         break;
                 }
             }
@@ -97,7 +99,7 @@
                 if (left[val] === right[val]) {
                     color = left[val];
 
-                // 9 pkt.
+                    // 9 pkt.
                 } else {
                     switch (method) {
                         case OperationsFlatteningHistogram.FLATTENING.MEDIUM:
@@ -145,7 +147,7 @@
                 }
 
                 // Update each channel (RGB) of pixel. Not modify channel alpha.
-                pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+                pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = color;
             }
 
             // Update <canvas>
@@ -173,17 +175,16 @@
         // Operacje -> Wygładzanie histogram -> Metoda własna
         flatteningHistogramCustom: function (contextWindow) {
             this._flatteningHistogram(contextWindow, OperationsFlatteningHistogram.FLATTENING.CUSTOM);
-        }
+        },
     };
 
     OperationsFlatteningHistogram.FLATTENING = {
         MEDIUM: 1,
         RANDOM: 2,
         NEIGHBOURHOOD: 3,
-        CUSTOM: 4
+        CUSTOM: 4,
     };
 
     // Exports `OperationsFlatteningHistogram`.
     return (root.OperationsFlatteningHistogram = OperationsFlatteningHistogram);
-
-}(this));
+})(this);

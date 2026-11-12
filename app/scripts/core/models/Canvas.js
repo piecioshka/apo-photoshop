@@ -7,7 +7,7 @@
     var Canvas = function (params) {
         this.settings = {
             width: 100,
-            height: 50
+            height: 50,
         };
         _.extend(this.settings, params);
 
@@ -99,10 +99,10 @@
         var i, color;
 
         for (i = 0; i < len / 4; i++) {
-            color = pixelsChannelsData[(i * 4)];
+            color = pixelsChannelsData[i * 4];
 
             // Update each channel (RGB) of pixel. Not modify channel alpha.
-            pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+            pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = color;
         }
 
         // Update <canvas>
@@ -186,7 +186,7 @@
      * Put full white rectangular on <canvas> which `reset it`.
      */
     Canvas.prototype.clear = function () {
-        this.ctx.clearRect(0 , 0, this.settings.width, this.settings.height);
+        this.ctx.clearRect(0, 0, this.settings.width, this.settings.height);
     };
 
     /**
@@ -237,10 +237,10 @@
         var width = this.settings.width;
         var height = this.settings.height;
         var i = root.CanvasHelper.convertXYToPositionIndex(width, height, x, y);
-        var r = pixelsChannelsData[(i * 4)];
-        var g = pixelsChannelsData[(i * 4) + 1];
-        var b = pixelsChannelsData[(i * 4) + 2];
-        var a = pixelsChannelsData[(i * 4) + 3];
+        var r = pixelsChannelsData[i * 4];
+        var g = pixelsChannelsData[i * 4 + 1];
+        var b = pixelsChannelsData[i * 4 + 2];
+        var a = pixelsChannelsData[i * 4 + 3];
         return { r: r, g: g, b: b, a: a };
     };
 
@@ -263,12 +263,12 @@
         var height = this.settings.height;
         var i = root.CanvasHelper.convertXYToPositionIndex(width, height, x, y);
 
-        pixelsChannelsData[(i * 4)] = color[0];
-        pixelsChannelsData[(i * 4) + 1] = color[1];
-        pixelsChannelsData[(i * 4) + 2] = color[2];
+        pixelsChannelsData[i * 4] = color[0];
+        pixelsChannelsData[i * 4 + 1] = color[1];
+        pixelsChannelsData[i * 4 + 2] = color[2];
 
         if (color[3]) {
-            pixelsChannelsData[(i * 4) + 3] = color[3];
+            pixelsChannelsData[i * 4 + 3] = color[3];
         }
 
         this.ctx.putImageData(pixelsChannels, 0, 0);
@@ -301,5 +301,4 @@
 
     // Export `Canvas`.
     return (root.Canvas = Canvas);
-
-}(this));
+})(this);

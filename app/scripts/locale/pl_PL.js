@@ -71,7 +71,6 @@
 
         ABOUT: 'O programie',
         ABOUT_INFO: 'Informacje',
-        ABOUT_HELP: 'Pomoc'
+        ABOUT_HELP: 'Pomoc',
     };
-
-}(this));
+})(this);

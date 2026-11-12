@@ -7,7 +7,7 @@
     var BrightnessRegulationTool = function BrightnessRegulationTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -34,7 +34,9 @@
             this.buildUI();
 
             // Update title of window.
-            this.updateTitle(root.Locale.get('OPERATIONS_ONE_POINT_BRIGHTNESS_REGULATION') + ' - ' +  this.settings.picture.name);
+            this.updateTitle(
+                root.Locale.get('OPERATIONS_ONE_POINT_BRIGHTNESS_REGULATION') + ' - ' + this.settings.picture.name,
+            );
 
             // Append window list.
             root.App.windowManager.addWindow(this);
@@ -67,7 +69,7 @@
 
                     // Apply brightness-regulation to image.
                     root.OperationsOnePoint.onePointBrightnessRegulation(self.contextWindow, {
-                        value: level
+                        value: level,
                     });
                 });
             }
@@ -94,5 +96,4 @@
 
     // Exports `BrightnessRegulationTool`.
     return (root.BrightnessRegulationTool = BrightnessRegulationTool);
-
-}(this));
+})(this);

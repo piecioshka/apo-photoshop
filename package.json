@@ -13,8 +13,10 @@
     "test": "jasmine-browser-runner runSpecs --config=test/jasmine-browser.json",
     "test:serve": "jasmine-browser-runner serve --config=test/jasmine-browser.json",
     "count": "find app/scripts/core -name '*.js' | xargs wc -l | sort -r",
-    "ci": "npm test",
-    "prepare": "husky"
+    "ci": "npm run format:check && npm test",
+    "prepare": "husky",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "window": {
     "title": "APO Photoshop",
@@ -28,6 +30,7 @@
     "husky": "^9.1.7",
     "jasmine-browser-runner": "^5.0.0",
     "jasmine-core": "^7.0.2",
-    "nw-builder": "^4.20.0"
+    "nw-builder": "^4.20.0",
+    "prettier": "^3.10.1"
   }
 }

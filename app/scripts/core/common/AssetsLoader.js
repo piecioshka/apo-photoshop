@@ -6,13 +6,7 @@
     var url = require('url');
 
     var AssetsLoader = {
-        SUPPORTED_EXTENSIONS: [
-            /.\.png/i,
-            /.\.jpg/i,
-            /.\.jpeg/i,
-            /.\.gif/i,
-            /.\.bmp/i
-        ],
+        SUPPORTED_EXTENSIONS: [/.\.png/i, /.\.jpg/i, /.\.jpeg/i, /.\.gif/i, /.\.bmp/i],
 
         loadImage: function (file, callback, ctx) {
             this._useImageConstructor(file, callback.bind(ctx || this));
@@ -25,7 +19,7 @@
                 callback({
                     img: img,
                     width: img.width,
-                    height: img.height
+                    height: img.height,
                 });
             });
 
@@ -36,8 +30,7 @@
             // The page runs under a chrome-extension:// origin, so a bare disk
             // path would resolve inside the app package instead of the disk.
             img.setAttribute('src', url.pathToFileURL(file).href);
-        }
-
+        },
     };
 
     // Extend `AssetsLoader` module with events.
@@ -45,5 +38,4 @@
 
     // Export `AssetsLoader`.
     return (root.AssetsLoader = AssetsLoader);
-
-}(this));
+})(this);

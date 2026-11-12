@@ -25,7 +25,7 @@
             var i, color, x, y, dimensions, ne;
 
             for (i = 0; i < len / 4; i++) {
-                color = pixelsChannelsData[(i * 4)];
+                color = pixelsChannelsData[i * 4];
                 dimensions = root.CanvasHelper.convertPositionIndexToXY(width, height, i);
 
                 x = dimensions.x;
@@ -36,7 +36,7 @@
                 color = _.min(ne);
 
                 // Update each channel (RGB) of pixel. Not modify channel alpha.
-                pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+                pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = color;
             }
 
             // Update <canvas>
@@ -69,7 +69,7 @@
             var i, color, x, y, dimensions, ne;
 
             for (i = 0; i < len / 4; i++) {
-                color = pixelsChannelsData[(i * 4)];
+                color = pixelsChannelsData[i * 4];
                 dimensions = root.CanvasHelper.convertPositionIndexToXY(width, height, i);
 
                 x = dimensions.x;
@@ -80,7 +80,7 @@
                 color = _.max(ne);
 
                 // Update each channel (RGB) of pixel. Not modify channel alpha.
-                pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+                pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = color;
             }
 
             // Update <canvas>
@@ -98,10 +98,9 @@
         close: function () {
             this.dilate.apply(this, arguments);
             this.erode.apply(this, arguments);
-        }
+        },
     };
 
     // Exports `OperationsMorphological`.
     return (root.OperationsMorphological = OperationsMorphological);
-
-}(this));
+})(this);

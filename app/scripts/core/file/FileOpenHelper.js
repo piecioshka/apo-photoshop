@@ -5,9 +5,7 @@
     var doc = root.document;
 
     var FileOpenHelper = function FileOpenHelper(params) {
-        this.settings = {
-
-        };
+        this.settings = {};
         _.extend(this.settings, params);
 
         this.$placeHolder = doc.querySelector(root.WindowManager.RENDER_AREA_ID);
@@ -32,7 +30,7 @@
             _.each(self.$input.files, function (image) {
                 files.push({
                     file: image.path,
-                    name: image.name
+                    name: image.name,
                 });
             });
 
@@ -44,5 +42,4 @@
 
     // Export `FileOpenHelper`.
     return (root.FileOpenHelper = FileOpenHelper);
-
-}(this));
+})(this);

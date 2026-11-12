@@ -7,7 +7,7 @@
     var ObjectsRecognitionWindow = function ObjectsRecognitionWindow(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -80,10 +80,14 @@
         this.$content.appendChild($strip);
         this.$content = $strip;
 
-        _.each(this.originalColors, function (objectColor) {
-            this._addPicture(objectColor);
-            this._addColorChooser();
-        }, this);
+        _.each(
+            this.originalColors,
+            function (objectColor) {
+                this._addPicture(objectColor);
+                this._addColorChooser();
+            },
+            this,
+        );
 
         this._addSubmitButton();
     };
@@ -93,7 +97,7 @@
 
         var canvas = new root.Canvas({
             width: pic.width,
-            height: pic.height
+            height: pic.height,
         });
 
         this._fillColor(canvas, objectColor);
@@ -158,7 +162,7 @@
         var i, color;
 
         for (i = 0; i < len / 4; i++) {
-            color = originalCanvasPixelsChannelsData[(i * 4)];
+            color = originalCanvasPixelsChannelsData[i * 4];
 
             if (objectColor !== color) {
                 newColor = whiteColor;
@@ -167,10 +171,10 @@
             }
 
             // Update each channel (RGB) of pixel.
-            pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = newColor;
+            pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = newColor;
 
             // Alpha channel sets to opaque.
-            pixelsChannelsData[(i * 4) + 3] = 255;
+            pixelsChannelsData[i * 4 + 3] = 255;
         }
 
         // Update <canvas>
@@ -178,37 +182,53 @@
     };
 
     ObjectsRecognitionWindow.prototype._applyColors = function () {
-        _.each(this.$content.querySelectorAll('input[type="color"]'), function ($input) {
-            var hex = $input.value.substr(1);
-            var selectedColor = root.Utilities.hex2rgb(hex);
-            this.newColors.push(selectedColor);
-        }, this);
+        _.each(
+            this.$content.querySelectorAll('input[type="color"]'),
+            function ($input) {
+                var hex = $input.value.substr(1);
+                var selectedColor = root.Utilities.hex2rgb(hex);
+                this.newColors.push(selectedColor);
+            },
+            this,
+        );
 
         if (this.contextWindow instanceof root.MultiplePicturesWindow) {
             var multiply = new root.MultiplePicturesWindow({
-                pictures: this.contextWindow.getCopyOfPictures()
+                pictures: this.contextWindow.getCopyOfPictures(),
             });
 
-            multiply.on(root.AbstractWindow.EVENTS.READY, function () {
-                var $pictures = multiply.getPictures();
+            multiply.on(
+                root.AbstractWindow.EVENTS.READY,
+                function () {
+                    var $pictures = multiply.getPictures();
 
-                _.each($pictures, function ($picture) {
-                    $picture.canvas = this._replaceColor($picture.canvas, this.originalColors, this.newColors);
-                }, this);
-            }, this);
+                    _.each(
+                        $pictures,
+                        function ($picture) {
+                            $picture.canvas = this._replaceColor($picture.canvas, this.originalColors, this.newColors);
+                        },
+                        this,
+                    );
+                },
+                this,
+            );
         } else if (this.contextWindow instanceof root.PictureWindow) {
             var single = new root.PictureWindow({
-                picture: this.contextWindow.getCopyOfPicture()
+                picture: this.contextWindow.getCopyOfPicture(),
             });
 
-            single.on(root.AbstractWindow.EVENTS.READY, function () {
-                var $picture = single.getPicture();
+            single.on(
+                root.AbstractWindow.EVENTS.READY,
+                function () {
+                    var $picture = single.getPicture();
 
-                $picture.canvas = this._replaceColor($picture.canvas, this.originalColors, this.newColors);
+                    $picture.canvas = this._replaceColor($picture.canvas, this.originalColors, this.newColors);
 
-                // Inform picture window that is modified.
-                single.setModifiedState();
-            }, this);
+                    // Inform picture window that is modified.
+                    single.setModifiedState();
+                },
+                this,
+            );
         }
 
         // Close current window.
@@ -222,20 +242,20 @@
         var len = pixelsChannelsData.length;
 
         for (var i = 0; i < len / 4; i++) {
-            var color = pixelsChannelsData[(i * 4)];
+            var color = pixelsChannelsData[i * 4];
             var index = oldColors.indexOf(color);
 
             if (index !== -1) {
                 color = newColors[index];
 
                 // Update each channel (RGB) of pixel. Not modify channel alpha.
-                pixelsChannelsData[(i * 4)] = color[0];
-                pixelsChannelsData[(i * 4) + 1] = color[1];
-                pixelsChannelsData[(i * 4) + 2] = color[2];
+                pixelsChannelsData[i * 4] = color[0];
+                pixelsChannelsData[i * 4 + 1] = color[1];
+                pixelsChannelsData[i * 4 + 2] = color[2];
             } else {
-                pixelsChannelsData[(i * 4)] = whiteColor;
-                pixelsChannelsData[(i * 4) + 1] = whiteColor;
-                pixelsChannelsData[(i * 4) + 2] = whiteColor;
+                pixelsChannelsData[i * 4] = whiteColor;
+                pixelsChannelsData[i * 4 + 1] = whiteColor;
+                pixelsChannelsData[i * 4 + 2] = whiteColor;
             }
         }
 
@@ -255,7 +275,7 @@
         // Normalize
         var max = root.Utilities.max.apply(this, pixels);
         var normalizePixels = _.map(pixels, function (item) {
-            return parseInt(item / max * histHeight, 10);
+            return parseInt((item / max) * histHeight, 10);
         });
 
         // When we have a lot of colors, get as working only most popular.
@@ -290,5 +310,4 @@
 
     // Exports `ObjectsRecognitionWindow`.
     return (root.ObjectsRecognitionWindow = ObjectsRecognitionWindow);
-
-}(this));
+})(this);

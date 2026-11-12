@@ -7,7 +7,7 @@
     var StopMotionSequenceWindow = function StopMotionSequenceWindow(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            pictures: null
+            pictures: null,
         };
         _.extend(this.settings, params);
 
@@ -39,9 +39,13 @@
             this.buildUI();
 
             // Update title (add each file name).
-            this.updateTitle(root.Locale.get('TOOLS_STOP_MOTION_SEQUENCE') + ' - ' + _.map(this.settings.pictures, function (frame) {
-                return frame.name;
-            }).join(', '));
+            this.updateTitle(
+                root.Locale.get('TOOLS_STOP_MOTION_SEQUENCE') +
+                    ' - ' +
+                    _.map(this.settings.pictures, function (frame) {
+                        return frame.name;
+                    }).join(', '),
+            );
 
             // Append window list.
             root.App.windowManager.addWindow(this);
@@ -62,7 +66,7 @@
 
         // 2. Check that all images are the same dimensions
         var badPictures = _.filter(pics, function (pic) {
-            return (pic.width !== widthFirstImage || pic.height !== heightFirstImage);
+            return pic.width !== widthFirstImage || pic.height !== heightFirstImage;
         });
 
         if (badPictures.length !== 0) {
@@ -74,7 +78,7 @@
         // 3. Create <canvas>
         this._screen = new root.Canvas({
             width: widthFirstImage,
-            height: heightFirstImage
+            height: heightFirstImage,
         });
         this._screen.$canvas.classList.add('canvas-movie');
         this._screen.render(this);
@@ -141,5 +145,4 @@
 
     // Exports `StopMotionSequenceWindow`.
     return (root.StopMotionSequenceWindow = StopMotionSequenceWindow);
-
-}(this));
+})(this);

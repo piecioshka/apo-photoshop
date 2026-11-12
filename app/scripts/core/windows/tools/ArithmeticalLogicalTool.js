@@ -98,12 +98,12 @@
 
             $selectFirst.addEventListener('change', function () {
                 $selectOperation.children[0].selected = 'selected';
-                $selectOperation.disabled = (getFirstSelect() && getSecondSelect()) ? '' : 'disabled';
+                $selectOperation.disabled = getFirstSelect() && getSecondSelect() ? '' : 'disabled';
             });
 
             $selectSecond.addEventListener('change', function () {
                 $selectOperation.children[0].selected = 'selected';
-                $selectOperation.disabled = (getFirstSelect() && getSecondSelect()) ? '' : 'disabled';
+                $selectOperation.disabled = getFirstSelect() && getSecondSelect() ? '' : 'disabled';
             });
 
             $selectOperation.addEventListener('change', function () {
@@ -134,7 +134,7 @@
                         root.OperationsOnePoint.onePointArithmeticalLogical(resultWindow, {
                             operation: getOperationSelect(),
                             firstPicture: firstPicture,
-                            secondPicture: secondPicture
+                            secondPicture: secondPicture,
                         });
                     });
                 }
@@ -146,8 +146,8 @@
                             height: newHeight,
                             canvas: canvas,
                             img: canvas.toImage(),
-                            name: root.Locale.get('MSG_UNKNOWN')
-                        }
+                            name: root.Locale.get('MSG_UNKNOWN'),
+                        },
                     });
 
                     resultWindow.on(root.AbstractWindow.EVENTS.RENDER_WINDOW, runOperation);
@@ -167,5 +167,4 @@
 
     // Exports `ArithmeticalLogicalTool`.
     return (root.ArithmeticalLogicalTool = ArithmeticalLogicalTool);
-
-}(this));
+})(this);

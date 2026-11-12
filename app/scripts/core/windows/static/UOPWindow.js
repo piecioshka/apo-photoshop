@@ -7,7 +7,7 @@
     var UOPWindow = function UOPWindow(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -59,7 +59,7 @@
         var template = doc.querySelector('#template-uop-static').innerHTML;
         var compiled = _.template(template);
         var renderedTemplate = compiled({
-            pixels: pixels
+            pixels: pixels,
         });
 
         this.appendContent(renderedTemplate);
@@ -82,12 +82,13 @@
 
                         root.OperationsOnePoint.onePointUOP(self.contextWindow, {
                             colors: colors,
-                            copy: self.settings.picture
+                            copy: self.settings.picture,
                         });
 
                         // Update color of changed table cell.
                         $input.parentNode.style.background = 'rgb(' + color + ', ' + color + ', ' + color + ')';
-                        $input.parentNode.style.color = 'rgb(' + negativeColor + ', ' + negativeColor + ', ' + negativeColor + ')';
+                        $input.parentNode.style.color =
+                            'rgb(' + negativeColor + ', ' + negativeColor + ', ' + negativeColor + ')';
                     });
                 });
             });
@@ -96,5 +97,4 @@
 
     // Exports `UOPWindow`.
     return (root.UOPWindow = UOPWindow);
-
-}(this));
+})(this);

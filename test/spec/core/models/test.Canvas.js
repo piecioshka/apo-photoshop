@@ -13,9 +13,10 @@ describe('Canvas', function () {
         it('run handler many times', function () {
             var times = 0;
             var c = new Canvas({ width: 3, height: 5 });
-            c.each(function () { times++; });
+            c.each(function () {
+                times++;
+            });
             expect(times).toEqual(c.settings.width * c.settings.height);
         });
     });
-
 });

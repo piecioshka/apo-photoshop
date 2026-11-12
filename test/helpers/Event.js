@@ -20,7 +20,6 @@
                 evObj.initEvent(type, true, false);
                 element.dispatchEvent(evObj);
             }
-        }
+        },
     };
-
-}(this));
+})(this);

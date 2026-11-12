@@ -6,7 +6,7 @@
 
     var PictureWindow = function PictureWindow(params) {
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -24,11 +24,11 @@
             height: 150,
             // Array of numbers of colors.
             list: [],
-            average: 0
+            average: 0,
         };
 
         this.isModified = false;
-        
+
         this.setup();
         this.initialize();
     };
@@ -59,16 +59,24 @@
             this.emit(root.AbstractWindow.EVENTS.READY);
         });
 
-        this.on(root.AbstractWindow.EVENTS.CLOSE_WINDOW, function () {
-            if (this.isModified && root.confirm(root.Locale.get('FILE_SAVE_AS_CONFIRM'))) {
-                this.saveAsPicture();
-            }
-        }, this);
+        this.on(
+            root.AbstractWindow.EVENTS.CLOSE_WINDOW,
+            function () {
+                if (this.isModified && root.confirm(root.Locale.get('FILE_SAVE_AS_CONFIRM'))) {
+                    this.saveAsPicture();
+                }
+            },
+            this,
+        );
 
         // Listen when picture will be modify by operation.
-        this.on(root.PictureWindow.EVENTS.PICTURE_MODIFY, function () {
-            this._updateHistogram();
-        }, this);
+        this.on(
+            root.PictureWindow.EVENTS.PICTURE_MODIFY,
+            function () {
+                this._updateHistogram();
+            },
+            this,
+        );
 
         // Render window.
         this.render();
@@ -76,10 +84,14 @@
 
     PictureWindow.prototype.saveAsPicture = function () {
         var saveFile = new root.FileSaveHelper();
-        saveFile.once(root.AbstractFileHelper.EVENTS.SAVE_FILE, function (params) {
-            saveFile.saveCanvas(params[0].file, this.settings.picture.canvas);
-            this.updateTitle(params[0].name);
-        }, this);
+        saveFile.once(
+            root.AbstractFileHelper.EVENTS.SAVE_FILE,
+            function (params) {
+                saveFile.saveCanvas(params[0].file, this.settings.picture.canvas);
+                this.updateTitle(params[0].name);
+            },
+            this,
+        );
     };
 
     PictureWindow.prototype.getPicture = function () {
@@ -95,7 +107,7 @@
             height: picture.height,
             width: picture.width,
             img: picture.img,
-            canvas: picture.canvas.copy()
+            canvas: picture.canvas.copy(),
         };
     };
 
@@ -127,7 +139,7 @@
 
     PictureWindow.prototype.setModifiedTitle = function () {
         var title = this.getTitle();
-        if (!(/\* /).test(title)) {
+        if (!/\* /.test(title)) {
             this.updateTitle('* ' + title);
         }
     };
@@ -140,7 +152,7 @@
         var histHeight = this.histogram.height;
 
         return _.map(pixels, function (item) {
-            return parseInt(item / max * histHeight, 10);
+            return parseInt((item / max) * histHeight, 10);
         });
     };
 
@@ -174,10 +186,19 @@
         // Create average label.
         var $average = doc.createElement('span');
         $average.classList.add('hist-info-average');
-        $average.innerHTML = 'Średnia: <b>' + this.histogram.average + '</b> (norm: <b>' + this._calculateAverageOfNormalizedHistogram() + '</b>)</b>';
+        $average.innerHTML =
+            'Średnia: <b>' +
+            this.histogram.average +
+            '</b> (norm: <b>' +
+            this._calculateAverageOfNormalizedHistogram() +
+            '</b>)</b>';
 
         // Set left margin to labels.
-        $palette.style.left = $levels.style.left = $color.style.left = $average.style.left = pictureWidth + margin + 'px';
+        $palette.style.left =
+            $levels.style.left =
+            $color.style.left =
+            $average.style.left =
+                pictureWidth + margin + 'px';
 
         // Add labels to container.
         this.$content.appendChild($palette);
@@ -191,7 +212,7 @@
 
             var x = evt.offsetX;
             var w = 1;
-            var h = histNorm[x] * histHeight / 100;
+            var h = (histNorm[x] * histHeight) / 100;
             var y = histHeight - h;
 
             // Refresh histogram.
@@ -207,7 +228,8 @@
 
             // Firstly update <canvas>, next update text labels.
             setTimeout(function () {
-                $color.innerHTML = 'Kolor: <b>#' + x + '</b> <i style="background: rgb(' + x + ', ' + x + ', ' + x + ')"></i>';
+                $color.innerHTML =
+                    'Kolor: <b>#' + x + '</b> <i style="background: rgb(' + x + ', ' + x + ', ' + x + ')"></i>';
                 $levels.innerHTML = 'Liczba: <b>' + hist[x] + '</b> (norm: <b>' + histNorm[x] + '</b>)';
             }, 0);
         }
@@ -219,7 +241,7 @@
     PictureWindow.prototype._buildBarGraph = function () {
         this.histogram.canvas = new root.Canvas({
             width: this.histogram.width,
-            height: this.histogram.height
+            height: this.histogram.height,
         });
 
         this.histogram.canvas.$canvas.classList.add('canvas-histogram');
@@ -240,28 +262,31 @@
 
         ctx.fillStyle = 'rgb(0, 0, 0)';
 
-        _.each(histNorm, function (size, index) {
-            var w = 1;
-            var h = size * histHeight / 100;
-            var x = index * w;
-            var y = histHeight - h;
+        _.each(
+            histNorm,
+            function (size, index) {
+                var w = 1;
+                var h = (size * histHeight) / 100;
+                var x = index * w;
+                var y = histHeight - h;
 
-            ctx.fillRect(x, y, w, h);
-        }, this);
+                ctx.fillRect(x, y, w, h);
+            },
+            this,
+        );
     };
 
     PictureWindow.prototype._paintHistogramAverage = function () {
         var histHeight = this.histogram.height;
-        var averageNorm = (histHeight - 1) - this._calculateAverageOfNormalizedHistogram();
+        var averageNorm = histHeight - 1 - this._calculateAverageOfNormalizedHistogram();
         this.histogram.canvas.ctx.fillStyle = 'rgb(255, 0, 0)';
         this.histogram.canvas.ctx.fillRect(0, averageNorm, this.histogram.width, 1);
     };
 
     PictureWindow.EVENTS = {
-        PICTURE_MODIFY: 'picture:modify'
+        PICTURE_MODIFY: 'picture:modify',
     };
 
     // Exports `PictureWindow`.
     return (root.PictureWindow = PictureWindow);
-
-}(this));
+})(this);

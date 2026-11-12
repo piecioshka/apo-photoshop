@@ -10,8 +10,8 @@
             picture: null,
             canvas: {
                 original: null,
-                current: null
-            }
+                current: null,
+            },
         };
         _.extend(this.settings, params);
 
@@ -65,7 +65,7 @@
         var compiled = _.template(template);
         var renderedTemplate = compiled({
             original: origHist,
-            current: currHist
+            current: currHist,
         });
 
         this.appendContent(renderedTemplate);
@@ -73,5 +73,4 @@
 
     // Exports `LookUpTableWindow`.
     return (root.LookUpTableWindow = LookUpTableWindow);
-
-}(this));
+})(this);

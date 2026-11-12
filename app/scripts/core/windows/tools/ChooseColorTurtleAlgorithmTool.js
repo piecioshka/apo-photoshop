@@ -7,7 +7,7 @@
     var ChooseColorTurtleAlgorithmTool = function ChooseColorTurtleAlgorithmTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -67,7 +67,7 @@
                     var selectedColor = root.Utilities.hex2rgb(hex);
 
                     root.TurtleAlgorithm(self.contextWindow, {
-                        markColor: selectedColor
+                        markColor: selectedColor,
                     });
                 });
             });
@@ -80,5 +80,4 @@
 
     // Exports `ChooseColorTurtleAlgorithmTool`.
     return (root.ChooseColorTurtleAlgorithmTool = ChooseColorTurtleAlgorithmTool);
-
-}(this));
+})(this);

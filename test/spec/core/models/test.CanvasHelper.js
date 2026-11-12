@@ -3,10 +3,7 @@ describe('CanvasHelper', function () {
 
     it('completePixelList', function () {
         expect(CanvasHelper.completePixelList([1, 2, 3, 4], 2, 2, 2)).toEqual([
-            2, 2, 2, 2,
-            2, 1, 2, 2,
-            2, 3, 4, 2,
-            2, 2, 2, 2
+            2, 2, 2, 2, 2, 1, 2, 2, 2, 3, 4, 2, 2, 2, 2, 2,
         ]);
     });
 
@@ -14,12 +11,15 @@ describe('CanvasHelper', function () {
         expect(CanvasHelper.completePixelArray([[1, 2, 3, 4]], 2)).toEqual([
             [2, 2, 2, 2, 2, 2],
             [2, 1, 2, 3, 4, 2],
-            [2, 2, 2, 2, 2, 2]
+            [2, 2, 2, 2, 2, 2],
         ]);
     });
 
     it('toPixelMatrix', function () {
-        expect(CanvasHelper.toPixelMatrix([1, 2, 3, 4], 2)).toEqual([[1, 2], [3, 4]]);
+        expect(CanvasHelper.toPixelMatrix([1, 2, 3, 4], 2)).toEqual([
+            [1, 2],
+            [3, 4],
+        ]);
     });
 
     describe('getNeighbors', function () {
@@ -29,7 +29,7 @@ describe('CanvasHelper', function () {
             a = [
                 [1, 2, 3],
                 [4, 5, 6],
-                [7, 8, 9]
+                [7, 8, 9],
             ];
         });
 

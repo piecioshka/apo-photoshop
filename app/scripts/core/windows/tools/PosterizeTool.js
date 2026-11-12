@@ -7,7 +7,7 @@
     var PosterizeTool = function PosterizeTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -33,7 +33,9 @@
             // Put image to canvas.
             this.buildUI(function () {
                 // Update title of window.
-                this.updateTitle(root.Locale.get('OPERATIONS_ONE_POINT_POSTERIZE') + ' - ' +  this.settings.picture.name);
+                this.updateTitle(
+                    root.Locale.get('OPERATIONS_ONE_POINT_POSTERIZE') + ' - ' + this.settings.picture.name,
+                );
 
                 // Append window list.
                 root.App.windowManager.addWindow(this);
@@ -67,7 +69,7 @@
 
                     // Apply posterize to image.
                     root.OperationsOnePoint.onePointPosterize(self.contextWindow, {
-                        value: levels
+                        value: levels,
                     });
                 });
             }
@@ -98,5 +100,4 @@
 
     // Exports `PosterizeTool`.
     return (root.PosterizeTool = PosterizeTool);
-
-}(this));
+})(this);

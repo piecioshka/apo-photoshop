@@ -20,14 +20,14 @@
             while (w--) {
                 tab2[w] = new Array(height);
             }
-        }(width));
+        })(width);
 
         // -------------------------------------------------------------------------------------------------------------
 
         // Start finding first pixel which will be edge start point.
         for (y = 1; y < height - 1; y++) {
             for (x = 1; x < width - 1; x++) {
-                if ((can.getPixel(x - 1, y).b - can.getPixel(x, y).b) > 150) {
+                if (can.getPixel(x - 1, y).b - can.getPixel(x, y).b > 150) {
                     found = true;
                 }
 
@@ -61,10 +61,18 @@
             tab2[x][y] = 255;
 
             switch (kier) {
-                case 1: y--; break;
-                case 2: x++; break;
-                case 3: y++; break;
-                case 4: x--; break;
+                case 1:
+                    y--;
+                    break;
+                case 2:
+                    x++;
+                    break;
+                case 3:
+                    y++;
+                    break;
+                case 4:
+                    x--;
+                    break;
             }
 
             if ((x === startX && y === startY) || x < 0 || y < 0) {
@@ -115,5 +123,4 @@
 
     // Exports `TurtleAlgorithm`.
     return (root.TurtleAlgorithm = TurtleAlgorithm);
-
-}(this));
+})(this);

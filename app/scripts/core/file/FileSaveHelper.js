@@ -32,7 +32,7 @@
             _.each(self.$input.files, function (image) {
                 files.push({
                     file: image.path,
-                    name: image.name
+                    name: image.name,
                 });
             });
 
@@ -48,4 +48,4 @@
 
     // Exports `FileSaveHelper`.
     return (root.FileSaveHelper = FileSaveHelper);
-}(this));
+})(this);

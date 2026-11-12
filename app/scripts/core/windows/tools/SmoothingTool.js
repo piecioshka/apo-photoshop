@@ -7,7 +7,7 @@
     var SmoothingTool = function SmoothingTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -36,7 +36,9 @@
                 this.setRigidWidth();
 
                 // Update title of window.
-                this.updateTitle(root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SMOOTHING') + ' - ' +  this.settings.picture.name);
+                this.updateTitle(
+                    root.Locale.get('OPERATIONS_NEIGHBOURHOOD_SMOOTHING') + ' - ' + this.settings.picture.name,
+                );
 
                 // Append window list.
                 root.App.windowManager.addWindow(this);
@@ -122,7 +124,7 @@
                         root.OperationsNeighbourhood.smoothing(self.contextWindow, {
                             mask: mask,
                             scale: scale,
-                            type: type
+                            type: type,
                         });
                     } else {
                         disableInputRadio(true);
@@ -148,7 +150,7 @@
                     root.OperationsNeighbourhood.smoothing(self.contextWindow, {
                         mask: mask,
                         scale: scale,
-                        type: -1
+                        type: -1,
                     });
                 });
             }
@@ -168,29 +170,28 @@
 
     SmoothingTool.MASK_FD = [
         // Wygładzanie
-        [ 1,  1,  1,  1,  0,  1,  1,  1,  1],
-        [ 1,  1,  1,  1,  1,  1,  1,  1,  1],
-        [ 1,  1,  1,  1,  2,  1,  1,  1,  1],
-        [ 1,  2,  1,  2,  4,  2,  1,  2,  1]
+        [1, 1, 1, 1, 0, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 2, 1, 1, 1, 1],
+        [1, 2, 1, 2, 4, 2, 1, 2, 1],
     ];
 
     SmoothingTool.MASK_FG = [
         // Wyostrzanie
-        [-1, -2, -1,  0,  0,  0,  1,  2,  1],
-        [ 1, -2,  1, -2,  5, -2,  1, -2,  1],
-        [-1, -1, -1, -1,  9, -1, -1, -1, -1],
-        [ 0, -1,  0, -1,  5, -1,  0, -1,  0],
-        [-2,  1, -2,  1,  5,  1, -2,  1, -2]
+        [-1, -2, -1, 0, 0, 0, 1, 2, 1],
+        [1, -2, 1, -2, 5, -2, 1, -2, 1],
+        [-1, -1, -1, -1, 9, -1, -1, -1, -1],
+        [0, -1, 0, -1, 5, -1, 0, -1, 0],
+        [-2, 1, -2, 1, 5, 1, -2, 1, -2],
     ];
 
     SmoothingTool.MASK_DK = [
         // Detekcja krawędzi
-        [ 0,  1,  0,  1, -4,  1,  0,  1,  0],
-        [-1, -1, -1, -1,  8, -1, -1, -1, -1],
-        [ 1, -2,  1, -2,  4, -2,  1, -2,  1]
+        [0, 1, 0, 1, -4, 1, 0, 1, 0],
+        [-1, -1, -1, -1, 8, -1, -1, -1, -1],
+        [1, -2, 1, -2, 4, -2, 1, -2, 1],
     ];
 
     // Exports `SmoothingTool`.
     return (root.SmoothingTool = SmoothingTool);
-
-}(this));
+})(this);

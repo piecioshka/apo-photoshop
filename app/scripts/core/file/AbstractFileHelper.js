@@ -1,9 +1,7 @@
 (function (root) {
     'use strict';
 
-    var AbstractFileHelper = function () {
-
-    };
+    var AbstractFileHelper = function () {};
 
     AbstractFileHelper.prototype.initialize = function () {
         this.createInput();
@@ -20,7 +18,7 @@
 
     AbstractFileHelper.EVENTS = {
         LOAD_FILES: 'load:files',
-        SAVE_FILE: 'save:file'
+        SAVE_FILE: 'save:file',
     };
 
     // Extend `AbstractFileHelper` module with events.
@@ -28,4 +26,4 @@
 
     // Exports `AbstractFileHelper`.
     return (root.AbstractFileHelper = AbstractFileHelper);
-}(this));
+})(this);

@@ -7,7 +7,7 @@
     var ThresholdTool = function ThresholdTool(contextWindow, params) {
         this.contextWindow = contextWindow;
         this.settings = {
-            picture: null
+            picture: null,
         };
         _.extend(this.settings, params);
 
@@ -34,7 +34,7 @@
             this.buildUI();
 
             // Update title of window.
-            this.updateTitle(root.Locale.get('OPERATIONS_ONE_POINT_THRESHOLD') + ' - ' +  this.settings.picture.name);
+            this.updateTitle(root.Locale.get('OPERATIONS_ONE_POINT_THRESHOLD') + ' - ' + this.settings.picture.name);
 
             // Append window list.
             root.App.windowManager.addWindow(this);
@@ -67,7 +67,7 @@
 
                     // Apply threshold to image.
                     root.OperationsOnePoint.onePointThreshold(self.contextWindow, {
-                        value: hold
+                        value: hold,
                     });
                 });
             }
@@ -94,5 +94,4 @@
 
     // Exports `ThresholdTool`.
     return (root.ThresholdTool = ThresholdTool);
-
-}(this));
+})(this);

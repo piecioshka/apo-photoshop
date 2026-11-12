@@ -32,14 +32,14 @@
 
                 // Multiply mask with neighbours.
                 _.each(ne, function (n, index) {
-                    temp += (n * mask[index] / sum);
+                    temp += (n * mask[index]) / sum;
                 });
 
                 return temp;
             }
 
             for (i = 0; i < len / 4; i++) {
-                color = pixelsChannelsData[(i * 4)];
+                color = pixelsChannelsData[i * 4];
                 dimensions = root.CanvasHelper.convertPositionIndexToXY(width, height, i);
 
                 x = dimensions.x;
@@ -70,7 +70,7 @@
                 }
 
                 // Update each channel (RGB) of pixel. Not modify channel alpha.
-                pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+                pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = color;
             }
 
             // Support only 'Filtracja górnoprzepustowa'.
@@ -82,7 +82,7 @@
                     var max = _.last(uniquePixelsChannels);
 
                     for (i = 0; i < len / 4; i++) {
-                        color = pixelsChannelsData[(i * 4)];
+                        color = pixelsChannelsData[i * 4];
 
                         if (color > max) {
                             max = color;
@@ -94,7 +94,7 @@
                     var difference = max - min;
 
                     for (i = 0; i < len / 4; i++) {
-                        color = pixelsChannelsData[(i * 4)];
+                        color = pixelsChannelsData[i * 4];
                         color = parseInt(((color - min) / difference) * 255, 10);
 
                         if (color < 0) {
@@ -104,7 +104,10 @@
                         }
 
                         // Update each channel (RGB) of pixel. Not modify channel alpha.
-                        pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+                        pixelsChannelsData[i * 4] =
+                            pixelsChannelsData[i * 4 + 1] =
+                            pixelsChannelsData[i * 4 + 2] =
+                                color;
                     }
                 }
             }
@@ -165,7 +168,7 @@
                     color = root.Utilities.intToByte(color);
 
                     // Update each channel (RGB) of pixel. Not modify channel alpha.
-                    pixelsChannelsData[(i * 4)] = pixelsChannelsData[(i * 4) + 1] = pixelsChannelsData[(i * 4) + 2] = color;
+                    pixelsChannelsData[i * 4] = pixelsChannelsData[i * 4 + 1] = pixelsChannelsData[i * 4 + 2] = color;
 
                     i++;
                 });
@@ -176,10 +179,9 @@
 
             // Inform picture window that is modified.
             contextWindow.setModifiedState();
-        }
+        },
     };
 
     // Exports `OperationsNeighbourhood`.
     return (root.OperationsNeighbourhood = OperationsNeighbourhood);
-
-}(this));
+})(this);

@@ -24,7 +24,7 @@
     overflow: hidden;
 }
 
-.abstract-window.active  .abstract-window-bar {
+.abstract-window.active .abstract-window-bar {
     background: linear-gradient(180deg, #e8e8e8, #b6b5b6);
 }
 
@@ -88,15 +88,24 @@ body.macosx .abstract-window .abstract-window-bar .abstract-window-buttons {
     background: url("../../../images/icons.png") no-repeat -36px 0;
 }
 
-.abstract-window .abstract-window-bar .abstract-window-buttons:hover .abstract-window-button.abstract-window-button-close {
+.abstract-window
+    .abstract-window-bar
+    .abstract-window-buttons:hover
+    .abstract-window-button.abstract-window-button-close {
     background: url("../../../images/icons.png") no-repeat 0 0;
 }
 
-.abstract-window .abstract-window-bar .abstract-window-buttons:hover .abstract-window-button.abstract-window-button-min {
+.abstract-window
+    .abstract-window-bar
+    .abstract-window-buttons:hover
+    .abstract-window-button.abstract-window-button-min {
     background: url("../../../images/icons.png") no-repeat -48px 0;
 }
 
-.abstract-window .abstract-window-bar .abstract-window-buttons:hover .abstract-window-button.abstract-window-button-max {
+.abstract-window
+    .abstract-window-bar
+    .abstract-window-buttons:hover
+    .abstract-window-button.abstract-window-button-max {
     background: url("../../../images/icons.png") no-repeat -24px 0;
 }
 
@@ -112,5 +121,5 @@ body.macosx .abstract-window .abstract-window-bar .abstract-window-buttons {
 }
 
 .abstract-window canvas {
-    background: url('../../../images/bg-transparent.jpg') repeat 0 0;
+    background: url("../../../images/bg-transparent.jpg") repeat 0 0;
 }

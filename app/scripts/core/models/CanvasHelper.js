@@ -2,7 +2,6 @@
     'use strict';
 
     var CanvasHelper = {
-
         /**
          * Wrap pixels with passed border.
          *
@@ -77,7 +76,10 @@
          * @returns {Array}
          */
         toPixelMatrix: function (list, width) {
-            _.assert(list.length % width === 0, 'CanvasHelper#toPixelMatrix: `passed` width is not divide a list without tail.');
+            _.assert(
+                list.length % width === 0,
+                'CanvasHelper#toPixelMatrix: `passed` width is not divide a list without tail.',
+            );
 
             var i, row;
             var matrix = [];
@@ -114,11 +116,11 @@
             }
 
             function isSquare() {
-                return (figure === 'square');
+                return figure === 'square';
             }
 
             function isDiamond() {
-                return (figure === 'diamond');
+                return figure === 'diamond';
             }
 
             // Top row.
@@ -198,7 +200,7 @@
 
             return {
                 x: x,
-                y: y
+                y: y,
             };
         },
 
@@ -209,11 +211,9 @@
             _.assert(_.isNumber(y));
 
             return width * y + x;
-        }
-
+        },
     };
 
     // Exports `CanvasHelper`.
     return (root.CanvasHelper = CanvasHelper);
-
-}(this));
+})(this);

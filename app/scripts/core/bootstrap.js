@@ -3,8 +3,8 @@
 
     var Bootstrap = {
         setup: function () {
-            var menu = root.App.menu = new root.MenuBuilder();
-            var wm = root.App.windowManager = new root.WindowManager();
+            var menu = (root.App.menu = new root.MenuBuilder());
+            var wm = (root.App.windowManager = new root.WindowManager());
 
             // Set title of application.
             root.document.title = root.Locale.get('NAME');
@@ -145,7 +145,7 @@
             }
 
             return platform;
-        }
+        },
     };
 
     // Block modify context.
@@ -156,5 +156,4 @@
 
     // Handle each `keydown` event and check about shortcut.
     root.addEventListener('keydown', root.KeyboardShortcut.handler);
-
-}(this));
+})(this);

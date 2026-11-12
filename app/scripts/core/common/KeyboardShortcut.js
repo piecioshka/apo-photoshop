@@ -6,7 +6,6 @@
     var shortcuts = new WeakMap();
 
     var KeyboardShortcut = {
-
         handler: function (evt) {
             var shortcut = [];
 
@@ -41,11 +40,9 @@
                 return item.trim();
             });
             shortcuts[elements] = callback;
-        }
-
+        },
     };
 
     // Export `KeyboardShortcut`.
     return (root.KeyboardShortcut = KeyboardShortcut);
-
-}(this));
+})(this);

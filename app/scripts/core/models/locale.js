@@ -8,5 +8,4 @@
     Locale.get = function (key) {
         return Locale[Locale.__name__][key];
     };
-
-}(this));
+})(this);

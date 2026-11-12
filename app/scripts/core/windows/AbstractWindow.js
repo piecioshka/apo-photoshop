@@ -37,12 +37,16 @@
         this.$window = doc.createElement('div');
         this.$window.classList.add('abstract-window');
 
-        this.$window.addEventListener('click', function () {
-            // Activate window if is not.
-            if (!self.isActive) {
-                root.App.windowManager.emit(AbstractWindow.EVENTS.ACTIVE_WINDOW, { win: self });
-            }
-        }, false);
+        this.$window.addEventListener(
+            'click',
+            function () {
+                // Activate window if is not.
+                if (!self.isActive) {
+                    root.App.windowManager.emit(AbstractWindow.EVENTS.ACTIVE_WINDOW, { win: self });
+                }
+            },
+            false,
+        );
     };
 
     AbstractWindow.prototype.createTopBar = function () {
@@ -127,7 +131,7 @@
             var diff = self.$bar.offsetWidth - self.$buttons.offsetWidth - BUTTONS_MARGIN;
 
             if (diff < self.$title.offsetWidth) {
-                self.$title.style.width = (diff - DOTS_WIDTH) + 'px';
+                self.$title.style.width = diff - DOTS_WIDTH + 'px';
             }
 
             self.$title.classList.remove('sky-hide');
@@ -146,7 +150,7 @@
         root.MoveMaster({
             object: this.$window,
             parent: this.$placeHolder,
-            hook: this.$bar
+            hook: this.$bar,
         });
 
         setTimeout(function () {
@@ -175,7 +179,7 @@
         ACTIVE_WINDOW: 'window:active',
         CLOSE_WINDOW: 'window:close',
         RENDER_WINDOW: 'window:render',
-        READY: 'window:ready'
+        READY: 'window:ready',
     };
 
     // Extend `AbstractWindow` module with events.
@@ -183,5 +187,4 @@
 
     // Export `AbstractWindow`.
     return (root.AbstractWindow = AbstractWindow);
-
-}(this));
+})(this);

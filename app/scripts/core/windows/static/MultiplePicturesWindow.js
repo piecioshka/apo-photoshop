@@ -6,7 +6,7 @@
 
     var MultiplePicturesWindow = function (params) {
         this.settings = {
-            pictures: []
+            pictures: [],
         };
         _.extend(this.settings, params);
 
@@ -39,7 +39,7 @@
             var fileNames = _.map(this.settings.pictures, function (frame) {
                 return frame.name;
             }).join(', ');
-            
+
             var countFiles = '(' + this.settings.pictures.length + ')';
 
             // Update title (add each file name).
@@ -62,9 +62,13 @@
         this.$content.appendChild($strip);
         this.$content = $strip;
 
-        _.each(this.settings.pictures, function (picture, index) {
-            this._addPicture(picture, index);
-        }, this);
+        _.each(
+            this.settings.pictures,
+            function (picture, index) {
+                this._addPicture(picture, index);
+            },
+            this,
+        );
     };
 
     MultiplePicturesWindow.prototype._addPicture = function (picture, index) {
@@ -74,7 +78,7 @@
         // Create `Canvas` instance.
         var canvas = new root.Canvas({
             width: picture.width,
-            height: picture.height
+            height: picture.height,
         });
 
         // Create $canvas space.
@@ -142,7 +146,7 @@
                 height: picture.height,
                 width: picture.width,
                 img: picture.img,
-                canvas: picture.canvas.copy()
+                canvas: picture.canvas.copy(),
             };
         });
     };
@@ -154,10 +158,9 @@
     MultiplePicturesWindow.MARGIN_BOTTOM = 3;
 
     MultiplePicturesWindow.EVENTS = {
-        SELECT_PICTURE: 'picture:select'
+        SELECT_PICTURE: 'picture:select',
     };
 
     // Exports `MultiplePicturesWindow`.
     return (root.MultiplePicturesWindow = MultiplePicturesWindow);
-
-}(this));
+})(this);
