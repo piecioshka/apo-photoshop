@@ -13,11 +13,12 @@
     "test": "jasmine-browser-runner runSpecs --config=test/jasmine-browser.json",
     "test:serve": "jasmine-browser-runner serve --config=test/jasmine-browser.json",
     "count": "find app/scripts/core -name '*.js' | xargs wc -l | sort -r",
-    "ci": "npm run format:check && npm test && npm run test:node",
+    "ci": "npm run format:check && npm test && npm run test:node && npm run e2e",
     "prepare": "husky",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:node": "node --test \"test/node/*.test.mjs\""
+    "test:node": "node --test \"test/node/*.test.mjs\"",
+    "e2e": "node --test \"e2e/*.test.mjs\""
   },
   "window": {
     "title": "APO Photoshop",

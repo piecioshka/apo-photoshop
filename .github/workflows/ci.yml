@@ -23,7 +23,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-        env:
-          # The tests never start Electron, so skip downloading its binary.
-          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
-      - run: npm run ci
+      - uses: actions/cache@v6
+        with:
+          path: cache
+          key: nwjs-${{ runner.os }}-${{ hashFiles('e2e/helpers.mjs') }}
+      # The e2e tests start NW.js, which needs a display on Linux.
+      - run: xvfb-run -a npm run ci
