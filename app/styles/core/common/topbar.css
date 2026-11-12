@@ -16,7 +16,7 @@
 /* The version sits right after the app name, never among the actions. */
 .topbar-brand {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
 }
 

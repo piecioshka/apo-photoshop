@@ -50,7 +50,27 @@
       version: doc.querySelector(".topbar .app-version").innerText,
       versionVisible: isVisible(".topbar .app-version"),
       headings: texts("h1"),
+      offsets: middleOffsets(rect),
     };
+  }
+
+  // How far the vertical center of each visible element is from the bar's middle line.
+  function middleOffsets(bar) {
+    var middle = bar.top + bar.height / 2;
+    var selector = ".topbar h1, .topbar .app-version, .topbar-actions > *";
+    return Array.prototype.map
+      .call(doc.querySelectorAll(selector), function (element) {
+        return { element: element, box: element.getBoundingClientRect() };
+      })
+      .filter(function (item) {
+        return item.box.width > 0 && item.box.height > 0;
+      })
+      .map(function (item) {
+        return {
+          name: item.element.className || item.element.tagName,
+          offset: Math.abs(item.box.top + item.box.height / 2 - middle),
+        };
+      });
   }
 
   function thrownBy(callback) {

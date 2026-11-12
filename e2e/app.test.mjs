@@ -39,9 +39,28 @@ describe("the app, headless", () => {
     );
   });
 
+  it("centers everything in the top bar vertically", () => {
+    for (const view of ["workspace", "settings", "back"]) {
+      const { offsets } = report[view].topbar;
+      // The app name, the version and the one visible link.
+      assert.equal(offsets.length, 3, `${view}: ${JSON.stringify(offsets)}`);
+      for (const { name, offset } of offsets) {
+        assert.ok(
+          offset <= 1,
+          `${name} is ${offset} px off the middle of the top bar in ${view}`,
+        );
+      }
+    }
+  });
+
   it("keeps the same top bar in the settings and back in the workspace", () => {
-    assert.deepEqual(report.settings.topbar, report.workspace.topbar);
-    assert.deepEqual(report.back.topbar, report.workspace.topbar);
+    // The visible link differs between the views, so its offsets have their own test.
+    const frame = ({ offsets, ...rest }) => rest;
+    assert.deepEqual(
+      frame(report.settings.topbar),
+      frame(report.workspace.topbar),
+    );
+    assert.deepEqual(frame(report.back.topbar), frame(report.workspace.topbar));
     assert.equal(report.back.settingsVisible, false);
   });
 
