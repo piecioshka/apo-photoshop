@@ -40,8 +40,12 @@ async function ensureRuntime() {
   if (existsSync(runtimeDir)) {
     return;
   }
+  // nw-builder 4.20 reads the app manifest even in "get" mode, but leaves
+  // srcDir unset there, so without an explicit srcDir it throws on a cold cache.
   await nwbuild({
     mode: "get",
+    srcDir: root,
+    glob: false,
     version: NW_VERSION,
     flavor: "normal",
     platform,
