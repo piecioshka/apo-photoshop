@@ -20,6 +20,8 @@ Desktopowa aplikacja napisana w 2014 roku na zaliczenie przedmiotu „Algorytmy 
 
 </div>
 
+![APO Photoshop: zamienia obrazy w odcieniach szarości na kolorowe](docs/banner.png)
+
 ![Okno APO Photoshop: obraz z figurami w odcieniach szarości z histogramem i jego pokolorowana kopia](./docs/screenshots/main.png)
 
 ## Zadania z zajęć 🎓
