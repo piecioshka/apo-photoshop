@@ -20,7 +20,7 @@ Desktopowa aplikacja napisana w 2014 roku na zaliczenie przedmiotu „Algorytmy 
 
 </div>
 
-![Okno APO Photoshop: obraz z figurami w odcieniach szarości z histogramem i jego pokolorowana kopia](./screenshots/hero.png)
+![Okno APO Photoshop: obraz z figurami w odcieniach szarości z histogramem i jego pokolorowana kopia](./docs/screenshots/main.png)
 
 ## Zadania z zajęć 🎓
 
